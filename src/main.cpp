@@ -31,8 +31,8 @@ static void Uso() {
         "  ue3kismet flow <package> [n]          where the tag stream breaks\n"
         "  ue3kismet refs <package> <index>      who references an export\n"
         "  ue3kismet graph <package> <index>     Kismet graph as DOT\n"
-        "  ue3kismet tree <dir>                  every sequence in a directory\n"
-        "  ue3kismet hierarchy <package> [n]     the class tree as SVG\n"
+        "  ue3kismet tree <dir> <out> [ext] [n]  every sequence in a directory, as HTML\n"
+        "  ue3kismet hierarchy <dir> <out.html> [ext] [root] [n]  the class tree\n"
         "\n"
         "The package may be .u, .upk or .ccmap: the reader looks at the\n"
         "content, not at the extension.\n");
@@ -987,15 +987,15 @@ int main(int argc, char** argv) {
 
     const std::string comando = argv[1];
 
-    // `arbol` no trabaja sobre un paquete sino sobre un directorio entero, asi
+    // `tree` no trabaja sobre un paquete sino sobre un directorio entero, asi
     // que se atiende ANTES de intentar abrir nada: si no, intentaria abrir la
     // carpeta como si fuese un paquete y fallaria con un error que no explica
     // nada.
     if (comando == "hierarchy") {
         if (argc < 4) {
             std::fprintf(stderr,
-                "uso: ue3kismet jerarquia <directorio> <salida.html> "
-                "[ext] [clase-raiz] [max]\n");
+                "usage: ue3kismet hierarchy <dir> <out.html> "
+                "[ext] [root-class] [max]\n");
             return 2;
         }
         return CmdJerarquia(argv[2], argv[3], argc > 4 ? argv[4] : ".u",
@@ -1005,7 +1005,7 @@ int main(int argc, char** argv) {
     if (comando == "tree") {
         if (argc < 4) {
             std::fprintf(stderr,
-                "uso: ue3kismet arbol <directorio> <salida> [extension] [maximo]\n");
+                "usage: ue3kismet tree <dir> <out> [extension] [max]\n");
             return 2;
         }
         return CmdArbol(argv[2], argv[3], argc > 4 ? argv[4] : ".ccmap",
